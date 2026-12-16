@@ -1,0 +1,53 @@
+{
+  "name": "droiddeck",
+  "productName": "DroidDeck",
+  "version": "1.0.0",
+  "description": "DroidDeck — a clean desktop control deck for your Android: manage users, apps and background services over ADB.",
+  "main": "main.js",
+  "author": "Adil Khan",
+  "license": "MIT",
+  "scripts": {
+    "setup": "node tools/fetch-scrcpy.js",
+    "start": "electron .",
+    "icon": "node tools/makeicon.js",
+    "predist": "node tools/fetch-scrcpy.js",
+    "dist": "electron-builder",
+    "prepack": "node tools/fetch-scrcpy.js",
+    "pack": "electron-builder --dir"
+  },
+  "devDependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.adilkhan.droiddeck",
+    "productName": "DroidDeck",
+    "icon": "assets/icon.png",
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer/**/*",
+      "assets/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "tools/scrcpy",
+        "to": "scrcpy",
+        "filter": ["**/*"]
+      }
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "assets/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "DroidDeck"
+    }
+  }
+}

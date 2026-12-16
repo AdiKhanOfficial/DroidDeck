@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DroidDeck</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Splash -->
+  <div id="splash" class="splash">
+    <div class="splash-logo">
+      <svg viewBox="0 0 24 24" width="40" height="40" fill="none">
+        <rect x="6" y="2.6" width="12" height="18.8" rx="3.2" stroke="currentColor" stroke-width="1.6"/>
+        <rect x="10.5" y="4.6" width="3" height="0.9" rx="0.45" fill="currentColor" fill-opacity="0.6"/>
+        <rect x="8.7" y="9" width="2.9" height="2.9" rx="0.7" fill="currentColor"/>
+        <rect x="12.4" y="9" width="2.9" height="2.9" rx="0.7" fill="currentColor"/>
+        <rect x="8.7" y="12.7" width="2.9" height="2.9" rx="0.7" fill="currentColor" fill-opacity="0.75"/>
+        <rect x="12.4" y="12.7" width="2.9" height="2.9" rx="0.7" fill="currentColor" fill-opacity="0.75"/>
+      </svg>
+    </div>
+    <div class="splash-name">DroidDeck</div>
+    <div class="splash-sub">Android control deck over ADB</div>
+    <div class="splash-bar"><span></span></div>
+  </div>
+
+  <!-- App shell -->
+  <div class="shell" id="shell">
+    <aside class="sidebar">
+      <div class="side-brand">
+        <div class="side-logo">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none">
+            <rect x="6" y="2.6" width="12" height="18.8" rx="3.2" stroke="currentColor" stroke-width="1.6"/>
+            <rect x="10.5" y="4.6" width="3" height="0.9" rx="0.45" fill="currentColor" fill-opacity="0.6"/>
+            <rect x="8.7" y="9" width="2.9" height="2.9" rx="0.7" fill="currentColor"/>
+            <rect x="12.4" y="9" width="2.9" height="2.9" rx="0.7" fill="currentColor"/>
+            <rect x="8.7" y="12.7" width="2.9" height="2.9" rx="0.7" fill="currentColor" fill-opacity="0.75"/>
+            <rect x="12.4" y="12.7" width="2.9" height="2.9" rx="0.7" fill="currentColor" fill-opacity="0.75"/>
+          </svg>
+        </div>
+        <div class="side-title">Droid<br/>Deck</div>
+      </div>
+
+      <nav class="side-nav" id="sideNav">
+        <button class="nav-item" data-view="device">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><line x1="10.5" y1="18.5" x2="13.5" y2="18.5"/></svg>
+          <span>Device</span>
+        </button>
+        <button class="nav-item" data-view="mirror">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 17a9 9 0 0 1 9 9"/><path d="M5 12a14 14 0 0 1 14 14" transform="translate(-2 -5)"/><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8"/></svg>
+          <span>Mirror</span>
+        </button>
+        <button class="nav-item" data-view="users">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20a5.5 5.5 0 0 1 11 0"/><path d="M16 5.2a3.2 3.2 0 0 1 0 6"/><path d="M17.5 14.4A5.5 5.5 0 0 1 20.5 19"/></svg>
+          <span>Users</span>
+        </button>
+        <button class="nav-item" data-view="apps">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg>
+          <span>Apps</span>
+        </button>
+        <button class="nav-item" data-view="services">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="M4.2 7.6 12 12l7.8-4.4M12 12v9"/></svg>
+          <span>Services</span>
+        </button>
+      </nav>
+
+      <div class="side-bottom">
+        <button class="nav-item" data-view="settings">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>
+          <span>Settings</span>
+        </button>
+        <div class="side-status" id="sideStatus"><span class="dot"></span><span id="sideStatusText">Checking…</span></div>
+      </div>
+    </aside>
+
+    <main class="content">
+      <header class="content-top">
+        <div class="ct-head">
+          <h2 id="viewTitle">Device</h2>
+          <p id="viewSub"></p>
+        </div>
+        <div class="ct-actions">
+          <select id="deviceSelect" class="device-select hidden"></select>
+          <button id="refreshBtn" class="icon-btn" title="Refresh">
+            <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M12 6V3L8 7l4 4V8a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7Z"/></svg>
+          </button>
+        </div>
+      </header>
+      <div id="topProgress" class="top-progress hidden"></div>
+      <div id="view" class="view"></div>
+    </main>
+  </div>
+
+  <!-- Generic confirm modal -->
+  <div id="confirmModal" class="modal-overlay hidden">
+    <div class="modal">
+      <h3 id="confirmTitle">Are you sure?</h3>
+      <p class="modal-sub" id="confirmMsg"></p>
+      <div id="confirmWarn" class="warn-box hidden"></div>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" data-close>Cancel</button>
+        <button id="confirmOk" class="btn btn-danger">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Create user modal -->
+  <div id="createModal" class="modal-overlay hidden">
+    <div class="modal">
+      <h3>Create new user</h3>
+      <p class="modal-sub">A fresh, separate space with its own apps and data.</p>
+      <input type="text" id="newUserName" class="input" placeholder="User name (e.g. Guest, Work)" maxlength="32" />
+      <div class="modal-actions">
+        <button class="btn btn-ghost" data-close>Cancel</button>
+        <button id="createConfirm" class="btn btn-primary">Create</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toasts" class="toasts"></div>
+
+  <script src="appnames.js"></script>
+  <script src="renderer.js"></script>
+</body>
+</html>

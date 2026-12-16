@@ -1,0 +1,16 @@
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+  <!-- tile -->
+  <rect width="1024" height="1024" rx="236" fill="#14161b"/>
+  <rect x="3" y="3" width="1018" height="1018" rx="233" fill="none" stroke="#ffffff" stroke-opacity="0.06" stroke-width="6"/>
+  <!-- phone body -->
+  <rect x="344" y="196" width="336" height="632" rx="74" fill="#191c22" stroke="#35b483" stroke-width="30"/>
+  <!-- speaker -->
+  <rect x="476" y="248" width="72" height="14" rx="7" fill="#35b483" fill-opacity="0.55"/>
+  <!-- app grid 2x2 -->
+  <rect x="400" y="408" width="92" height="92" rx="24" fill="#35b483"/>
+  <rect x="532" y="408" width="92" height="92" rx="24" fill="#35b483"/>
+  <rect x="400" y="540" width="92" height="92" rx="24" fill="#35b483" fill-opacity="0.78"/>
+  <rect x="532" y="540" width="92" height="92" rx="24" fill="#35b483" fill-opacity="0.78"/>
+  <!-- home indicator -->
+  <rect x="470" y="770" width="84" height="14" rx="7" fill="#35b483" fill-opacity="0.55"/>
+</svg>

@@ -1,0 +1,16 @@
+node_modules/
+dist/
+*.log
+.DS_Store
+
+# Downloaded by `npm run setup` (tools/fetch-scrcpy.js) — not committed
+tools/scrcpy/
+
+# Local app config / build artefacts
+config.json
+*.7z
+.icon-ico/
+
+# Editor / tooling
+.claude/
+.vscode/
